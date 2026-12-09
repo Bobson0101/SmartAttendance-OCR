@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學號辨識出席系統</title>
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--ink:#1a2a45;--muted:#6c7991;--line:#dce5f1;--blue:#315ed0;--green:#087f60;--orange:#a46a0d;--red:#b34250}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"Microsoft JhengHei","Noto Sans TC",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}input,textarea,select{min-width:0;border:1px solid #cedbec;border-radius:9px;background:#fff;color:var(--ink);padding:9px 11px;outline:none}input:focus,textarea:focus,select:focus{border-color:#7294e4;box-shadow:0 0 0 3px #e8efff}h1,h2,h3,p{margin-top:0}.page{max-width:1480px;margin:auto;padding:27px 22px 60px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}.heading-left{display:flex;gap:12px;align-items:center}.logo{height:47px;width:47px;border-radius:14px;background:linear-gradient(145deg,#6c91f0,#284dbd);color:white;display:grid;place-items:center;font-size:25px;font-weight:800}.heading h1{font-size:24px;margin:0;letter-spacing:-.5px}.heading p{font-size:12px;margin:4px 0 0;color:var(--muted)}.version{color:#2458bb;background:#e8efff;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800}.steps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}.step{border:1px solid var(--line);background:white;padding:5px 11px;border-radius:99px;color:#526783;font-size:12px}.step b{color:var(--blue);margin-right:6px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{border:1px solid var(--line);border-radius:13px;background:white;padding:14px 18px}.stat:first-child{background:linear-gradient(120deg,#2b53bf,#527be9);color:white;border-color:transparent}.stat .caption{color:var(--muted);font-size:12px}.stat:first-child .caption{color:#e1e9ff}.stat .value{font-size:29px;line-height:1.4;font-weight:800}.stat .foot{font-size:11px;color:#8997ad}.stat:first-child .foot{color:#d8e4ff}.layout{display:grid;grid-template-columns:minmax(310px,.85fr) minmax(0,1.6fr);gap:17px;align-items:start}.stack{display:flex;flex-direction:column;gap:17px}.panel{border-radius:15px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 6px 22px #1d315008}.panel-head{padding:15px 18px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between}.panel-head h2{font-size:17px;line-height:1.4;margin:0}.panel-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.panel-body{padding:0 18px 18px}.tag{display:inline-block;border-radius:99px;background:#e9effe;padding:4px 9px;color:#315bc2;font-weight:750;font-size:11px;white-space:nowrap}.btn{border:1px solid #ccd9ea;background:#fff;border-radius:9px;padding:9px 12px;color:#3d4e6d;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px}.btn:hover{background:#f3f7ff;border-color:#99b0e4}.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.blue:hover{background:#244caf}.btn.green{background:var(--green);color:#fff;border-color:var(--green)}.btn.red{color:var(--red);background:#fff9fa;border-color:#edcbd1}.btn.orange{color:#955a11;background:#fff8ec;border-color:#edddb7}.btn.small{padding:6px 9px;font-size:12px}.btn.ghost{border:0;color:var(--blue);background:none;padding:4px}.buttons{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:11px}.upload{border:1.5px dashed #a8bde2;border-radius:11px;background:#f8faff;text-align:center;padding:19px 12px}.upload.hover{background:#e9f1ff}.upload strong{display:block}.upload p{color:var(--muted);font-size:12px;margin:3px 0 10px}.uplogo{background:#e8efff;color:#4669ca;height:41px;width:41px;border-radius:11px;margin:0 auto 8px;display:grid;place-items:center;font-size:22px}.field label{font-weight:750;font-size:12px;color:#5b6c84;display:block;margin-bottom:5px}.field input,.field textarea{width:100%}.field textarea{resize:vertical;min-height:90px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.separate{margin:15px 0;border:0;border-top:1px solid var(--line)}.muted{color:var(--muted);font-size:12px}.notice{background:#fffaef;color:#806023;border:1px solid #f0deb8;padding:11px 12px;border-radius:10px;font-size:12px}.note-green{background:#eff9f5;border:1px solid #d2e7dc;color:#3b705e;border-radius:10px;padding:11px 13px;font-size:12px}.table-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px 11px}.search{width:210px;max-width:100%;font-size:12px}.table-scroll{overflow:auto;max-height:330px;border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #edf1f7}th{position:sticky;top:0;color:#5e718d;font-weight:750;font-size:12px;background:#f8faff;z-index:1}tr:hover td{background:#fcfdff}.inline-input{width:100%;min-width:98px;font-size:12px;padding:6px 7px}.empty{color:#93a1b6;text-align:center;padding:23px 12px}.photo-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.photo-tab{font-size:12px;border:1px solid #ced9ec;border-radius:100px;padding:5px 10px;background:white;color:#536785}.photo-tab.active{background:#eaf0ff;border-color:#91a8e5;color:#284ebb;font-weight:800}.tools{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}.tools .active{background:#e6eeff;border-color:#7190e1;color:#2450b6}.photo-stage{background:#eef2f8;position:relative;border:1px solid #d6e1f0;overflow:hidden;border-radius:10px;user-select:none}.photo-stage.drawing{cursor:crosshair;touch-action:none}.photo-stage img{width:100%;height:auto;display:block;pointer-events:none}.photo-overlay{position:absolute;inset:0;pointer-events:none}.mark{position:absolute;border:1.5px solid #dc9e2f;background:#e9ae3719;pointer-events:auto;border-radius:4px;cursor:pointer;min-height:8px;min-width:8px}.mark.matched{border-color:#169b74;background:#15a47b15}.mark.ignored{border-color:#a1a9b5;background:#aaa9aa12}.mark.chosen{border:2.5px solid #e6404a;background:#e6404a29;z-index:3}.mark b{position:absolute;left:0;top:0;font-size:11px;line-height:1.3;color:#fff;background:#bd781c;padding:2px 5px;border-radius:3px;transform:translateY(-100%);white-space:nowrap}.mark.matched b{background:#138667}.mark.ignored b{background:#7c8899}.mark.chosen b{background:#d5333b}.scan-area{position:absolute;pointer-events:none;border:3px dashed #0d8db5;background:#29b1c311;inset:auto}.drag{position:absolute;background:#e6414930;border:2px solid #e64149;pointer-events:none}.preview{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#f8faff;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px;align-items:center}.preview canvas{width:100%;height:auto;max-height:130px;object-fit:contain;border-radius:6px;background:#e0e5ee}.preview b{font-size:13px}.progress-wrap{margin-top:13px}.track{background:#e6ecf6;height:7px;border-radius:99px;overflow:hidden;margin-top:6px}.fill{height:100%;background:#426bdb;width:0;transition:width .2s}.result-list{max-height:420px;overflow:auto;border-top:1px solid var(--line)}.result{padding:12px 18px;border-bottom:1px solid #e9eff7}.result.chosen{background:#f5f8ff}.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.result-head strong{font-size:13px}.state{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap}.state.matched{color:#087958;background:#def6e9}.state.pending{color:#93600d;background:#fff0d1}.state.ignored{color:#65758d;background:#edf1f7}.result .details{font-size:12px;color:#6c7c96;margin-top:5px;overflow-wrap:anywhere}.result-actions{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-top:9px}.result-actions select{width:100%;padding:7px;font-size:12px}.result-actions .btn{white-space:nowrap}.result-actions-under{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px}.consent{display:flex;align-items:flex-start;gap:8px;line-height:1.6;margin-top:12px;font-size:12px;color:#4e607e}.consent input{width:16px;height:16px;margin:2px 0 0;flex:none}.toggle{appearance:none;width:44px;height:26px;border-radius:100px;background:#dce4ee;vertical-align:middle;position:relative;cursor:pointer}.toggle:before{content:"";position:absolute;width:20px;height:20px;top:3px;left:3px;border-radius:100px;background:white;box-shadow:0 1px 4px #0002;transition:.18s}.toggle:checked{background:#149b77}.toggle:checked:before{transform:translateX(18px)}.export{background:#f1faf5;border-top:1px solid #d5e8de;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.export strong{color:#087c5b}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#20304d;border-radius:10px;padding:10px 15px;color:white;box-shadow:0 8px 26px #172d5150;z-index:30;max-width:95%;display:none;text-align:center}.warn-count{color:var(--orange)}@media(max-width:1000px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:590px){.page{padding:14px 10px 40px}.heading h1{font-size:20px}.version{display:none}.stats{gap:8px}.stat{padding:11px}.stat .value{font-size:25px}.result-actions{grid-template-columns:1fr auto}.result-actions .btn:last-child{grid-column:2}.result-actions select{grid-column:1 / -1}.field-row{grid-template-columns:1fr}.preview{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="heading"><div class="heading-left"><div class="logo">✓</div><div><h1>學號辨識出席系統</h1><p>AI 手寫學號辨識 · 不限排列 · 忽略 C · 完整名單出席登記</p></div></div></header>
+<div class="steps"><span class="step"><b>01</b>匯入固定名單</span><span class="step"><b>02</b>上傳任意排版照片</span><span class="step"><b>03</b>AI 辨識手寫學號</span><span class="step"><b>04</b>核對疑似學號</span><span class="step"><b>05</b>匯出 Excel</span></div>
+<div class="stats"><div class="stat"><div class="caption">固定名單</div><div class="value" id="statRoster">0</div><div class="foot">名單保存在目前瀏覽器</div></div><div class="stat"><div class="caption">出席 1</div><div class="value" id="statPresent">0</div><div class="foot">AI 初步比對或人工點名</div></div><div class="stat"><div class="caption">未出席 0</div><div class="value" id="statAbsent">0</div><div class="foot">所有學生完整保留</div></div><div class="stat"><div class="caption">待確認學號</div><div class="value warn-count" id="statPending">0</div><div class="foot">點選查看照片位置</div></div></div>
+<div class="layout">
+<div class="stack">
+<section class="panel"><div class="panel-head"><div><h2>① 固定學生名單</h2><p>支援 Excel / CSV / 貼上 / 手動維護</p></div><span class="tag" id="rosterCount">0 人</span></div><div class="panel-body"><div class="upload" id="rosterDrop"><div class="uplogo">▤</div><strong>匯入完整名單</strong><p>第一欄學號、第二欄姓名；可含 C 前綴</p><button class="btn blue" id="chooseRoster">選擇名單檔案</button><input id="rosterInput" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden></div><div class="buttons"><button class="btn small" id="downloadTemplate">下載範本</button><button class="btn small" id="togglePaste">貼上名單</button><button class="btn small" id="backupRoster">備份名單</button></div><div id="pastePanel" hidden style="margin-top:12px"><div class="field"><label>直接貼上 Excel 的學號、姓名兩欄</label><textarea id="pasteInput" placeholder="學號　姓名&#10;C114118202　王同學&#10;114118203　李同學"></textarea></div><div class="buttons"><button class="btn small blue" id="pasteImport">匯入貼上的名單</button></div></div><hr class="separate"><div class="field-row"><div class="field"><label>新增學號</label><input id="newId" placeholder="C114118202"></div><div class="field"><label>姓名</label><input id="newName" placeholder="學生姓名"></div></div><div class="buttons"><button class="btn" id="addStudent">＋ 新增學生</button></div><p class="muted" style="margin:9px 0 0">比對時 C114118202 與 114118202 視為同一個學號。</p></div><div class="table-actions"><input id="rosterSearch" class="search" placeholder="搜尋學號或姓名"><span class="muted">可直接修改</span></div><div class="table-scroll"><table><thead><tr><th>#</th><th>學號</th><th>姓名</th><th></th></tr></thead><tbody id="rosterBody"><tr><td class="empty" colspan="4">請先匯入名單</td></tr></tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h2>② 上傳照片</h2><p>不限制欄位或排列，學號寫在任何位置都會嘗試搜尋</p></div><span class="tag">可上傳多張</span></div><div class="panel-body"><div class="upload" id="photoDrop"><div class="uplogo">▧</div><strong>上傳手寫白板或簽到照片</strong><p>JPG、PNG、WEBP；支援拖曳多張</p><button class="btn" id="choosePhotos">選擇照片</button><input id="photoInput" type="file" accept="image/*" multiple hidden></div><p class="muted" id="photoNames" style="margin:10px 0 0">尚未上傳照片</p><hr class="separate"><div class="field"><label for="ocrMode">辨識引擎</label><select id="ocrMode" style="width:100%"><option value="cloud">AI 視覺辨識（建議：手寫白板）</option><option value="local">本機傳統 OCR（免費、不傳送照片）</option></select></div><div id="cloudSettings" style="margin-top:12px"><div class="field"><label for="geminiKey">Gemini API 金鑰（只在本頁暫時使用、不會儲存）</label><input id="geminiKey" type="password" autocomplete="off" spellcheck="false" placeholder="貼上你的 Gemini API Key"></div><div class="buttons" style="margin-top:7px"><a target="_blank" rel="noopener noreferrer" href="https://aistudio.google.com/apikey" class="btn small">取得 Google AI Studio API Key</a></div><div class="field-row" style="margin-top:12px"><div class="field"><label for="aiModel">辨識模型</label><select id="aiModel" style="width:100%"><option value="gemini-3.8-flash">Gemini 3.8 Flash（準確率優先）</option><option value="gemini-3.6-flash">Gemini 3.6 Flash</option><option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option><option value="gemini-2.5-flash">Gemini 2.5 Flash（備選）</option></select></div><div class="field"><label for="scanDepth">掃描深度</label><select id="scanDepth" style="width:100%"><option value="enhanced" selected>加強：全圖＋四區重疊（5 次掃描，較慢）</option><option value="precision">極致：全圖＋六區重疊（7 次掃描）</option><option value="sequential">經典：全圖＋左右重疊（3 次掃描）</option><option value="quick">全圖一次（較快，容易漏辨）</option></select></div></div><div class="field-row" style="margin-top:12px"><div class="field"><label for="expectedCount">本次白板預計有幾筆（僅供提醒）</label><input id="expectedCount" type="number" min="1" max="500" value="26"></div><div class="field"><label for="verifyMode">第二階段核對</label><select id="verifyMode" style="width:100%"><option value="on">可選：局部放大複核（不刪除初讀結果）</option><option value="off" selected>先完整列出初讀結果（建議先測）</option></select></div></div><label class="consent" style="margin-top:10px"><input id="fallback503" type="checkbox"> 若 503 重試後仍失敗，依序改用其他模型（可能增加 API 用量與費用）</label><p class="muted">沒有 45 秒限制，也不設定固定逾時；只會在你按「取消辨識」時主動中斷。加強與極致模式都會重疊掃描，並可把找到的學號製成放大核對圖；請注意 API 用量、費用與等待時間。</p><label class="consent"><input id="allowCloud" type="checkbox"> 我確認已獲准將含學生學號／姓名的照片傳送至 Google Gemini 辨識，並了解可能產生 API 費用。</label><p class="muted">不會把完整學生名單傳給 AI；只有照片會發送。請勿將填入金鑰的公開網頁提供他人使用。正式上線需改用伺服器保護金鑰。</p></div><div class="buttons"><button class="btn blue" id="runOCR" disabled>開始辨識學號</button><button class="btn red" id="cancelOCR" hidden>取消辨識</button><button class="btn" id="clearPhotos" disabled>清除照片</button></div><div class="progress-wrap" id="progressWrap" hidden><div class="muted" id="progressText">準備辨識</div><div class="track"><div class="fill" id="progressBar"></div></div></div><hr class="separate"><div class="notice">建議先在右邊照片點「框選辨識範圍」，只框住白板上的手寫區，排除牆壁與桌子。系統會區分「完整學號與截短版本」和「兩個真正不同的學號」，並改善跨掃描區的候選合併；如果部分掃描失敗，可只重試失敗區域。已自動比對的出席仍建議核對照片。若開啟局部複核，會把前後讀數一起顯示；讀到明確衝突時只列為待確認。請以照片逐一核對 AI 初讀的出席 1，避免誤登記。</div></div></section>
+<section class="panel"><div class="panel-head"><h2>使用方式</h2></div><div class="panel-body"><p class="muted">① 匯入固定名單。② 上傳照片，視需要使用「框選辨識範圍」只保留白板上的學號區域。③ 選擇 AI 模式並填入金鑰，按「開始辨識學號」。④ 點橘色標記確認不清楚的學號；照片中若仍漏掉學號，切換「手動框選學號」補登。⑤ 匯出完整名單，出席者為 1、未出席者留白。</p><div class="note-green">固定名單及出席狀態僅存在目前瀏覽器中；換版本首次開啟會沿用舊名單，但不沿用未驗證的舊出席記錄；AI 模式的照片由你同意後傳給 Google 處理。API 金鑰不存入瀏覽器本機儲存空間。</div></div></section>
+</div>
+<div class="stack">
+<section class="panel"><div class="panel-head"><div><h2>③ 照片中的學號位置</h2><p>綠色為比對成功、橘色為待確認；可在照片任意位置補標</p></div><span class="tag" id="photoBadge">尚無照片</span></div><div class="panel-body"><div id="photoTabs" class="photo-tabs"></div><div class="tools"><button class="btn small active" id="modeView" data-mode="view">點選查看</button><button class="btn small" id="modeArea" data-mode="area">框選辨識範圍</button><button class="btn small" id="clearArea">重設範圍</button><button class="btn small orange" id="modeAdd" data-mode="add">手動框選學號</button></div><div class="photo-stage" id="stage"><div class="empty">上傳照片後可直接在這裡檢查辨識位置</div></div><p class="muted" id="photoInfo" style="margin:10px 0 0">照片不限欄位。建議框住所有手寫學號區，排除上方牆壁及下方桌子，讓圖片能放大更多。</p><div class="preview" id="previewBox" hidden><canvas id="previewCanvas"></canvas><div><b id="previewTitle"></b><p id="previewText" class="muted" style="margin:4px 0 0"></p></div></div></div></section>
+<section class="panel"><div class="panel-head"><div><h2>④ 辨識結果與待確認</h2><p>位置以「第幾排第幾個」呈現；無法確定時可手動指定學號</p></div><span class="tag" id="reviewBadge">待確認 0</span></div><div class="table-actions"><span class="muted" id="matchSummary">尚未辨識</span><button class="btn small blue" id="retryPending">只補辨待確認</button><button class="btn small" id="retryFailures" disabled>補掃失敗區域</button><button class="btn small" id="exportOCRReport">下載辨識診斷 CSV</button><button class="btn small" id="loadOCRReport">匯入上次診斷 CSV</button><input id="diagnosticInput" type="file" accept=".csv,text/csv" hidden><button class="btn small blue" id="scanSelectedArea">只掃描框選區域</button><button class="btn small" id="toggleShowAll">顯示全部</button></div><p class="muted" id="failureDetail" style="margin:4px 14px 10px;overflow-wrap:anywhere"></p><p class="notice" id="quotaNotice" style="margin:8px 14px" hidden></p><div class="result-list" id="reviewItems"><div class="empty">開始 OCR 後會列出學號候選位置</div></div></section>
+<section class="panel"><div class="panel-head"><div><h2>⑤ 完整名單出席紀錄</h2><p>初次明確符合固定名單或人工確認者為 1，未出現者為 0；請核對 AI 結果</p></div><span class="tag" id="attendanceBadge">0 / 0</span></div><div class="table-actions"><input class="search" id="attendanceSearch" placeholder="搜尋學號／姓名"><button class="btn small red" id="resetAttendance">全部歸 0</button></div><div class="table-scroll"><table><thead><tr><th>#</th><th>學號</th><th>姓名</th><th>手動修改</th><th>出席</th></tr></thead><tbody id="attendanceBody"><tr><td class="empty" colspan="5">請先匯入名單</td></tr></tbody></table></div><div class="export"><div><strong>匯出本次點名</strong><div class="muted">學號、姓名、出席者填 1、未出席者留白，不包含日期</div></div><div class="buttons" style="margin:0"><button class="btn" id="exportCSV">匯出 CSV</button><button class="btn green" id="exportExcel">匯出 Excel</button></div></div><div class="panel-body" style="padding-top:14px"><button class="btn red" id="newSession">開始新一次點名（保留名單）</button></div></section>
+</div>
+</div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const normalizeID=v=>String(v??'').normalize('NFKC').toUpperCase().replace(/[\s－–—\-]/g,'').trim();
+const numericID=v=>normalizeID(v).replace(/^C(?=\d{8,12}$)/,'');
+const normalizeName=v=>String(v??'').normalize('NFKC').replace(/\s+/g,'').trim();
+const validID=v=>/^\d{8,12}$/.test(numericID(v));
+const STORAGE='student_attendance_ocr_v59';
+let manualEdits={},roster=[],presence=new Set(),photos=[],items=[],selectedPhoto=0,selectedItem=null,mode='view',dragStart=null,showAll=false,running=false,toastTimer=0,scanController=null,failedJobs=[],lastRawCandidates=[];
+function toast(message){$('toast').textContent=message;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3400);}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify({roster,presence:[...presence],manualEdits}));}catch(e){toast('瀏覽器儲存空間不足，請匯出資料');}}
+function load(){try{const isNewStore=Boolean(localStorage.getItem(STORAGE));const data=JSON.parse(localStorage.getItem(STORAGE)||localStorage.getItem('student_attendance_ocr_v57')||localStorage.getItem('student_attendance_ocr_v56')||localStorage.getItem('student_attendance_ocr_v55')||localStorage.getItem('student_attendance_ocr_v5')||localStorage.getItem('student_attendance_ocr_v4')||'null');if(data&&Array.isArray(data.roster)){roster=data.roster.filter(r=>validID(r.id)&&normalizeName(r.name)).map(r=>({id:normalizeID(r.id),name:normalizeName(r.name)}));presence=new Set((isNewStore?data.presence||[]:[]).filter(id=>roster.some(r=>numericID(r.id)===numericID(id))).map(id=>roster.find(r=>numericID(r.id)===numericID(id)).id));manualEdits=isNewStore&&data.manualEdits&&typeof data.manualEdits==='object'?data.manualEdits:{};return;}const previous=JSON.parse(localStorage.getItem('attendance_roster_ocr_v3')||'null');if(previous&&Array.isArray(previous.roster)){roster=previous.roster.filter(r=>validID(r.id)&&normalizeName(r.name)).map(r=>({id:normalizeID(r.id),name:normalizeName(r.name)}));presence=new Set([].filter(id=>roster.some(r=>numericID(r.id)===numericID(id))).map(id=>roster.find(r=>numericID(r.id)===numericID(id)).id));save();}}catch(e){}}
+function byNumeric(id){return roster.find(r=>numericID(r.id)===numericID(id));}
+function setPresent(id,value){manualEdits[id]=Boolean(value);if(value)presence.add(id);else presence.delete(id);save();renderSummary();renderAttendance();}
+function renderSummary(){const count=roster.filter(r=>presence.has(r.id)).length,pending=items.filter(i=>i.status==='pending').length;$('statRoster').textContent=roster.length;$('statPresent').textContent=count;$('statAbsent').textContent=roster.length-count;$('statPending').textContent=pending;$('rosterCount').textContent=roster.length+' 人';$('attendanceBadge').textContent=count+' / '+roster.length;$('reviewBadge').textContent='待確認 '+pending;}
+function renderRoster(){const q=$('rosterSearch').value.trim().toUpperCase();const rows=roster.map((r,index)=>({...r,index})).filter(r=>r.id.includes(q)||r.name.includes(q)||numericID(r.id).includes(q));$('rosterBody').innerHTML=rows.length?rows.map(r=>`<tr><td>${r.index+1}</td><td><input class="inline-input" data-roster-id="${r.index}" value="${escapeHTML(r.id)}"></td><td><input class="inline-input" data-roster-name="${r.index}" value="${escapeHTML(r.name)}"></td><td><button class="btn small red" data-roster-del="${r.index}">刪除</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">沒有符合的學生</td></tr>';}
+function renderAttendance(){const q=$('attendanceSearch').value.trim().toUpperCase();const rows=roster.map((r,index)=>({...r,index})).filter(r=>r.id.includes(q)||numericID(r.id).includes(q)||r.name.includes(q));$('attendanceBody').innerHTML=rows.length?rows.map(r=>{const on=presence.has(r.id);return `<tr><td>${r.index+1}</td><td>${escapeHTML(r.id)}</td><td>${escapeHTML(r.name)}</td><td><input class="toggle" type="checkbox" data-attend="${escapeHTML(r.id)}" ${on?'checked':''} aria-label="${escapeHTML(r.name)} 出席"></td><td><span class="state ${on?'matched':'ignored'}">${on?1:0}</span></td></tr>`;}).join(''):'<tr><td class="empty" colspan="5">沒有符合的學生</td></tr>';}
+function refresh(){renderSummary();renderRoster();renderAttendance();renderReview();renderPhoto();updateFailures();}
+function parseDelimited(text,sep){const output=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(c===sep&&!quoted){row.push(field);field='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()))output.push(row);row=[];field='';}else field+=c;}row.push(field);if(row.some(v=>v.trim()))output.push(row);return output;}
+function recordsToRoster(rows){const useful=rows.map(r=>r.map(v=>String(v??'').trim())).filter(r=>r.some(Boolean));if(!useful.length)return[];let idColumn=0,nameColumn=1;const head=useful[0];const foundId=head.findIndex(v=>/學號|student.?id/i.test(v));const foundName=head.findIndex(v=>/姓名|name/i.test(v));if(foundId>=0)idColumn=foundId;if(foundName>=0)nameColumn=foundName;return useful.map(r=>({id:r[idColumn]||'',name:r[nameColumn]||''})).filter(r=>validID(r.id)&&normalizeName(r.name)&&!/(學號|student.?id)/i.test(r.id));}
+function importRoster(data){if(!data.length){toast('沒有找到有效的學號與姓名，請確認名單格式');return;}const seen=new Set(),clean=[];for(const r of data){const id=normalizeID(r.id),name=normalizeName(r.name),key=numericID(id);if(!validID(id)||!name||seen.has(key))continue;seen.add(key);clean.push({id,name});}if(!clean.length){toast('名單沒有可用的學號');return;}if(roster.length&&!confirm(`要以 ${clean.length} 位學生覆蓋原本的 ${roster.length} 位固定名單嗎？本次出席狀態會重新比對。`))return;const existing=new Set([...presence].map(numericID));roster=clean;presence=new Set(clean.filter(r=>existing.has(numericID(r.id))).map(r=>r.id));manualEdits=Object.fromEntries(Object.entries(manualEdits).map(([id,v])=>[clean.find(r=>numericID(r.id)===numericID(id))?.id,v]).filter(([id])=>id));rematchItems();save();refresh();toast(`已匯入 ${roster.length} 位學生`);}
+async function importRosterFile(file){if(!file)return;try{let rows;if(/\.xlsx?$/i.test(file.name)){if(!window.XLSX)throw Error('Excel 元件尚未載入');const buf=await file.arrayBuffer(),book=XLSX.read(buf,{type:'array'}),sheet=book.Sheets[book.SheetNames[0]];rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:false});}else{const text=(await file.text()).replace(/^\ufeff/,'');rows=parseDelimited(text,file.name.toLowerCase().endsWith('.tsv')||text.includes('\t')?'\t':',');}importRoster(recordsToRoster(rows));}catch(e){toast('名單匯入失敗：'+e.message);}}
+function addStudent(){const id=normalizeID($('newId').value),name=normalizeName($('newName').value);if(!validID(id)||!name){toast('請輸入 8 至 12 位數字學號與姓名（可含 C 前綴）');return;}if(byNumeric(id)){toast('此數字學號已存在');return;}roster.push({id,name});$('newId').value='';$('newName').value='';save();refresh();toast('已新增學生');}
+function renameStudent(index,value,kind){const r=roster[index];if(!r)return;if(kind==='id'){const id=normalizeID(value);if(!validID(id)||roster.some((x,i)=>i!==index&&numericID(x.id)===numericID(id))){toast('無效或重複的數字學號');renderRoster();return;}const old=r.id;r.id=id;if(presence.delete(old))presence.add(id);if(old in manualEdits){manualEdits[id]=manualEdits[old];delete manualEdits[old];}for(const item of items){if(item.matchedId===old)item.matchedId=id;}}else{const name=normalizeName(value);if(!name){toast('姓名不可空白');renderRoster();return;}r.name=name;}rematchItems();save();refresh();}
+function deleteStudent(index){const r=roster[index];if(!r||!confirm(`確定刪除 ${r.id} ${r.name}？`))return;roster.splice(index,1);presence.delete(r.id);delete manualEdits[r.id];rematchItems();save();refresh();}
+function key(){return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
+function clamp(x,min=0,max=1){return Math.max(min,Math.min(max,x));}
+function labelPosition(item){if(!item.box)return '未提供照片位置';const at=items.filter(i=>i.photoIndex===item.photoIndex&&i.box).sort((a,b)=>(a.box.y+a.box.h/2)-(b.box.y+b.box.h/2));const groups=[];for(const i of at){const cy=i.box.y+i.box.h/2;let group=groups.find(g=>Math.abs(cy-g.y)<=Math.max(.012,Math.min(.023,i.box.h*.8)));if(!group){group={y:cy,arr:[]};groups.push(group);}group.arr.push(i);group.y=group.arr.reduce((t,v)=>t+v.box.y+v.box.h/2,0)/group.arr.length;}groups.sort((a,b)=>a.y-b.y);for(let j=0;j<groups.length;j++){const row=groups[j].arr.sort((a,b)=>a.box.x-b.box.x),n=row.findIndex(i=>i.key===item.key);if(n>=0)return `第 ${j+1} 排第 ${n+1} 個`;}return '位置待確認';}
+function sortedItems(){return [...items].sort((a,b)=>a.photoIndex-b.photoIndex||(a.box?.y??2)-(b.box?.y??2)||(a.box?.x??2)-(b.box?.x??2));}
+function getItem(itemKey){return items.find(i=>i.key===itemKey);}
+function suggestions(value){const token=String(value||'').normalize('NFKC').toUpperCase().replace(/^C(?=\d)/,'').replace(/[^0-9?]/g,'');if(!token)return[];const scored=roster.map(r=>{const n=numericID(r.id);const missing=token.split('').filter(c=>c==='?').length;const distance=n.length===token.length?[...token].reduce((sum,c,i)=>sum+(c==='?'||c===n[i]?0:1),0):levenshtein(token.replace(/\?/g,''),n);const prefix=[...token].filter((c,i)=>c===n[i]).length;return{id:r.id,n,distance,missing,prefix};}).filter(r=>r.distance<=2&&Math.abs(r.n.length-token.length)<=1);scored.sort((a,b)=>a.distance-b.distance||b.prefix-a.prefix||a.id.localeCompare(b.id));return scored.slice(0,5).map(r=>r.id);}
+
+function levenshtein(a,b){let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next;}return row[b.length];}
+function markByToken(item,value,manual=false){const original=String(value||'').normalize('NFKC').toUpperCase().trim();const token=original.replace(/^C(?=\d)/,'').replace(/[^\d]/g,'');item.raw=original;item.readID=token;item.suggested='';item.matchedId='';if(!token){item.status='pending';item.reason='沒有辨識到完整數字學號';return;}const hit=roster.find(r=>numericID(r.id)===token);if(hit){item.status='matched';item.matchedId=hit.id;item.suggested=hit.id;item.reason=manual?'已人工輸入並比對學號':'數字學號完全符合固定名單';return;}const near=suggestions(original);item.status='pending';item.suggested=near[0]||'';item.reason=near.length?`無法完整比對，可能為 ${near.map(id=>numericID(id)).join('、')}`:'學號不在固定名單或辨識有誤';}
+function rematchItems(){for(const item of items){if(item.status==='ignored')continue;markByToken(item,item.raw,item.manual);}}
+function drawCrop(item,canvas){const photo=photos[item.photoIndex];if(!photo||!item.box)return;const x=Math.floor(item.box.x*photo.image.naturalWidth),y=Math.floor(item.box.y*photo.image.naturalHeight),w=Math.max(2,Math.ceil(item.box.w*photo.image.naturalWidth)),h=Math.max(2,Math.ceil(item.box.h*photo.image.naturalHeight));const scale=Math.min(3.6,Math.max(1,950/w));canvas.width=Math.max(100,Math.round(w*scale));canvas.height=Math.max(50,Math.round(h*scale));const context=canvas.getContext('2d');context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(photo.image,x,y,w,h,0,0,canvas.width,canvas.height);}
+function renderPhoto(){const photo=photos[selectedPhoto];$('photoTabs').innerHTML=photos.map((p,i)=>`<button class="photo-tab ${selectedPhoto===i?'active':''}" data-photo="${i}">照片 ${i+1} · ${escapeHTML(p.file.name.slice(0,18))}</button>`).join('');$('photoBadge').textContent=photos.length+' 張照片';$('runOCR').disabled=!photos.length||!roster.length||running;$('clearPhotos').disabled=!photos.length||running;$('modeView').classList.toggle('active',mode==='view');$('modeAdd').classList.toggle('active',mode==='add');$('modeArea').classList.toggle('active',mode==='area');$('clearArea').disabled=!photo||!photo.scanArea;$('stage').classList.toggle('drawing',mode==='add'||mode==='area');if(!photo){$('stage').innerHTML='<div class="empty">上傳照片後可直接在這裡檢查辨識位置</div>';$('previewBox').hidden=true;return;}const all=items.filter(i=>i.photoIndex===selectedPhoto);const pins=all.filter(i=>i.box).map((i,idx)=>{const b=i.box;return `<button class="mark ${i.status} ${selectedItem===i.key?'chosen':''}" data-item="${escapeHTML(i.key)}" title="${escapeHTML(labelPosition(i)+'：'+i.reason)}" style="left:${b.x*100}%;top:${b.y*100}%;width:${b.w*100}%;height:${Math.max(.7,b.h*100)}%"><b>${idx+1}</b></button>`;}).join('');const sa=photo.scanArea;const areaMark=sa?`<div class="scan-area" style="left:${sa.x*100}%;top:${sa.y*100}%;width:${sa.w*100}%;height:${sa.h*100}%"></div>`:'';$('stage').innerHTML=`<img src="${photo.url}" alt="學生學號照片"><div class="photo-overlay">${areaMark}${pins}</div>`;const chosen=getItem(selectedItem);if(chosen&&chosen.photoIndex===selectedPhoto&&chosen.box){$('previewBox').hidden=false;$('previewTitle').textContent=`照片 ${selectedPhoto+1} · ${labelPosition(chosen)}`;$('previewText').textContent=chosen.reason;drawCrop(chosen,$('previewCanvas'));}else $('previewBox').hidden=true;}
+function renderReview(){const total=items.length,pending=items.filter(i=>i.status==='pending').length,matched=items.filter(i=>i.status==='matched').length;$('matchSummary').textContent=`AI 候選 ${total} 個 · 初讀符合名單 ${items.filter(i=>i.initialMatched).length} · 目前出席匹配 ${matched} · 二次一致 ${items.filter(i=>i.verified).length} · 待確認 ${pending} · ${Number($('expectedCount').value)>0?'可能尚有 '+Math.max(0,Number($('expectedCount').value)-total)+' 個位置漏抓':'未設定總筆數'}`;$('toggleShowAll').textContent=showAll?'只顯示待確認':'顯示全部';const list=sortedItems().filter(i=>showAll||i.status==='pending');$('reviewItems').innerHTML=list.length?list.map(i=>{const student=roster.find(r=>r.id===i.matchedId);const status=i.status;return `<div class="result ${selectedItem===i.key?'chosen':''}" data-open="${escapeHTML(i.key)}"><div class="result-head"><strong>照片 ${i.photoIndex+1} · ${escapeHTML(labelPosition(i))}${i.manual?'（手動框選）':''}</strong><span class="state ${status}">${status==='matched'?(i.verified?'複核一致 1':i.reviewed?'人工確認 1':'AI 初步 1'):status==='ignored'?'已略過':'待確認'}</span></div><div class="details">${escapeHTML(i.reason)}</div>${i.secondRead!==undefined?`<div class="details">二次讀數：${escapeHTML(i.secondRead||'無法辨識')}</div>`:''}<div class="details">讀到的數字：${escapeHTML(i.readID||'（未辨識）')}${student?' · '+escapeHTML(student.name):''}</div><div class="result-actions"><select data-pick="${escapeHTML(i.key)}"><option value="">選擇固定名單學生</option>${roster.map(r=>`<option value="${escapeHTML(r.id)}" ${i.suggested===r.id?'selected':''}>${escapeHTML(r.id)} · ${escapeHTML(r.name)}</option>`).join('')}</select><button class="btn small blue" data-confirm="${escapeHTML(i.key)}">確認出席 1</button><button class="btn small" data-ignore="${escapeHTML(i.key)}">${status==='ignored'?'還原':'略過'}</button></div><div class="result-actions-under"><button class="btn small ghost" data-edit="${escapeHTML(i.key)}">修正數字學號</button><button class="btn small ghost" data-remove="${escapeHTML(i.key)}">刪除標記</button></div></div>`;}).join(''):`<div class="empty">${total?'沒有待確認學號，可切換「顯示全部」查看成功紀錄':'尚未辨識或未找到數字學號；若照片中確實有人，請手動框選補登'}</div>`;renderSummary();}
+function focusItem(itemKey){const item=getItem(itemKey);if(!item)return;selectedItem=item.key;selectedPhoto=item.photoIndex;mode='view';renderPhoto();renderReview();}
+function getPointer(e){const rect=$('stage').getBoundingClientRect();return {x:clamp((e.clientX-rect.left)/rect.width),y:clamp((e.clientY-rect.top)/rect.height)};}
+function onPointerDown(e){if(!['add','area'].includes(mode)||!photos.length)return;const p=getPointer(e);dragStart=p;$('stage').setPointerCapture(e.pointerId);e.preventDefault();}
+function onPointerMove(e){if(!dragStart)return;const p=getPointer(e),x=Math.min(p.x,dragStart.x),y=Math.min(p.y,dragStart.y),w=Math.abs(p.x-dragStart.x),h=Math.abs(p.y-dragStart.y);const stage=$('stage');let el=stage.querySelector('.drag');if(!el){el=document.createElement('div');el.className='drag';stage.appendChild(el);}Object.assign(el.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});}
+function onPointerUp(e){if(!dragStart)return;const p=getPointer(e),box={x:Math.min(p.x,dragStart.x),y:Math.min(p.y,dragStart.y),w:Math.abs(p.x-dragStart.x),h:Math.abs(p.y-dragStart.y)};dragStart=null;$('stage').querySelector('.drag')?.remove();if(box.w<.025||box.h<.007){toast('請拖曳框選整個學號，不要只點一下');return;}if(mode==='area'){photos[selectedPhoto].scanArea=box;mode='view';$('photoInfo').textContent='已設定辨識範圍，AI 只會分析框內照片';renderPhoto();toast('已選取辨識區域');return;}const item={key:key(),photoIndex:selectedPhoto,box,status:'pending',raw:'',readID:'',matchedId:'',suggested:'',reason:'手動框選，請輸入數字學號或從名單指定',manual:true};items.push(item);focusItem(item.key);toast('已標記此學號的位置，請在下方核對');}
+function loadPhoto(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),image=new Image();image.onload=()=>resolve({file,url,image});image.onerror=()=>{URL.revokeObjectURL(url);reject(Error('圖片開啟失敗'));};image.src=url;});}
+async function choosePhotos(list){if(running)return;const files=[...list||[]].filter(f=>f.type.startsWith('image/'));if(!files.length){toast('請選擇照片');return;}try{const loaded=await Promise.all(files.map(loadPhoto));photos.push(...loaded);selectedPhoto=photos.length-loaded.length;selectedItem=null;$('photoNames').textContent=photos.map((p,i)=>`照片 ${i+1}: ${p.file.name}`).join(' ｜ ');refresh();toast(`已加入 ${loaded.length} 張照片，現在可搜尋學號`);}catch(e){toast(e.message);}}
+function clearPhotos(){if(running||!photos.length)return;if(!confirm('清除照片和辨識標記？已登記的出席 1 不會自動歸零，建議重新點名前按「全部歸 0」。'))return;for(const p of photos)URL.revokeObjectURL(p.url);photos=[];items=[];failedJobs=[];lastRawCandidates=[];selectedPhoto=0;selectedItem=null;$('photoNames').textContent='尚未上傳照片';$('photoInput').value='';$('progressWrap').hidden=true;refresh();}
+function makeCanvas(photo,rect){const image=photo.image,sourceWidth=rect.w*image.naturalWidth,sourceHeight=rect.h*image.naturalHeight;const base=Math.max(sourceWidth,sourceHeight);const zoom=Math.min(3,Math.max(1,1750/Math.max(500,base)));const canvas=document.createElement('canvas');canvas.width=Math.round(Math.max(200,sourceWidth*zoom));canvas.height=Math.round(Math.max(200,sourceHeight*zoom));const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,rect.x*image.naturalWidth,rect.y*image.naturalHeight,sourceWidth,sourceHeight,0,0,canvas.width,canvas.height);const data=ctx.getImageData(0,0,canvas.width,canvas.height);const pixels=data.data;for(let i=0;i<pixels.length;i+=4){const lum=.3*pixels[i]+.59*pixels[i+1]+.11*pixels[i+2];const enhanced=Math.max(0,Math.min(255,(lum-125)*1.5+155));pixels[i]=pixels[i+1]=pixels[i+2]=enhanced;}ctx.putImageData(data,0,0);return canvas;}
+function scanRects(photo){const w=photo.image.naturalWidth,h=photo.image.naturalHeight;const result=[{x:0,y:0,w:1,h:1}];if(w/h<.75){for(let y=0;y<3;y++)result.push({x:0,y:y*.29,w:1,h:y===2?.42:.43});}else{for(let y=0;y<3;y++)for(let x=0;x<2;x++)result.push({x:x*.42,y:y*.29,w:.58,h:.43});}return result.map(r=>({...r,x:clamp(r.x),y:clamp(r.y),w:Math.min(r.w,1-r.x),h:Math.min(r.h,1-r.y)}));}
+function parseTSV(tsv,rect,canvas,minimum){const lines=new Map();const rows=String(tsv||'').split(/\r?\n/);for(let i=1;i<rows.length;i++){const f=rows[i].split('\t');if(f.length<12||f[0]!=='5')continue;const text=f.slice(11).join('\t').trim();if(!text)continue;const left=Number(f[6]),top=Number(f[7]),width=Number(f[8]),height=Number(f[9]);if(![left,top,width,height].every(Number.isFinite)||width<=0||height<=0)continue;const group=[f[1],f[2],f[3],f[4]].join('.');if(!lines.has(group))lines.set(group,[]);lines.get(group).push({text,confidence:Number(f[10]),left,top,width,height});}const found=[];for(const words of lines.values()){words.sort((a,b)=>a.left-b.left);for(let i=0;i<words.length;i++){let combined='',minX=Infinity,minY=Infinity,maxX=0,maxY=0,conf=100;for(let j=i;j<Math.min(words.length,i+5);j++){const word=words[j];if(j>i){const gap=word.left-(words[j-1].left+words[j-1].width);if(gap>Math.max(24,(words[j-1].height+word.height)*.95)||Math.abs(word.top-words[j-1].top)>Math.max(word.height,words[j-1].height)*.8)break;}combined+=word.text;minX=Math.min(minX,word.left);minY=Math.min(minY,word.top);maxX=Math.max(maxX,word.left+word.width);maxY=Math.max(maxY,word.top+word.height);conf=Math.min(conf,word.confidence);const number=combined.normalize('NFKC').toUpperCase().replace(/^C(?=\d)/,'').replace(/[^\d]/g,'');if(number.length<minimum-2||number.length>12)continue;const full=roster.some(r=>numericID(r.id)===number);if(!full&&number.length<minimum-1)continue;const padX=Math.max(3,(maxX-minX)*.045),padY=Math.max(3,(maxY-minY)*.28);const box={x:clamp(rect.x+(minX-padX)/canvas.width*rect.w),y:clamp(rect.y+(minY-padY)/canvas.height*rect.h),w:0,h:0};const right=clamp(rect.x+(maxX+padX)/canvas.width*rect.w),bottom=clamp(rect.y+(maxY+padY)/canvas.height*rect.h);box.w=Math.max(.01,right-box.x);box.h=Math.max(.008,bottom-box.y);found.push({raw:combined,number,confidence:conf,box,full});}}}return found;}
+function overlap(a,b){if(!a.box||!b.box)return false;const ar=a.box,br=b.box,x=Math.max(0,Math.min(ar.x+ar.w,br.x+br.w)-Math.max(ar.x,br.x)),y=Math.max(0,Math.min(ar.y+ar.h,br.y+br.h)-Math.max(ar.y,br.y)),inter=x*y;if(!inter)return false;const ratio=inter/Math.min(ar.w*ar.h,br.w*br.h);const ax=ar.x+ar.w/2,bx=br.x+br.w/2,ay=ar.y+ar.h/2,by=br.y+br.h/2;return ratio>.28||Math.abs(ax-bx)<Math.max(.015,Math.min(ar.w,br.w)*.25)&&Math.abs(ay-by)<Math.max(.008,Math.min(ar.h,br.h)*.5);}
+function chooseCandidates(candidates,photoIndex){candidates.sort((a,b)=>Number(b.full)-Number(a.full)||b.number.length-a.number.length||b.confidence-a.confidence);const groups=[];for(const c of candidates){const existing=groups.find(g=>g.some(other=>overlap(other,c)));if(existing)existing.push(c);else groups.push([c]);}const output=[];for(const group of groups){const full=group.filter(c=>c.full);const distinct=[...new Set(full.map(c=>c.number))];let candidate=full[0]||group[0];const item={key:key(),photoIndex,box:candidate.box,status:'pending',raw:candidate.raw,readID:candidate.number,matchedId:'',suggested:'',reason:'',manual:false};if(distinct.length>1){item.reason='同一位置有不同學號讀數，需人工確認';item.suggested=byNumeric(distinct[0])?.id||'';}else markByToken(item,candidate.number);output.push(item);}return output;}
+async function recognizeLocal(){if(running)return;if(!roster.length){toast('請先匯入固定名單');return;}if(!photos.length){toast('請先上傳照片');return;}if(!window.Tesseract?.createWorker){toast('OCR 元件無法載入，請確認網路連線');return;}running=true;$('progressWrap').hidden=false;$('progressBar').style.width='0%';renderPhoto();let worker;try{worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status&&m.status!=='recognizing text')$('progressText').textContent='OCR：'+m.status;}});await worker.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:'0123456789C',preserve_interword_spaces:'1'});const minLength=Math.min(...roster.map(r=>numericID(r.id).length));const total=photos.reduce((t,p)=>t+scanRects(p).length,0);let done=0;const output=[];for(let p=0;p<photos.length;p++){const rects=scanRects(photos[p]),candidates=[];for(let k=0;k<rects.length;k++){const rect=rects[k],canvas=makeCanvas(photos[p],rect);$('progressText').textContent=`照片 ${p+1}/${photos.length} · 掃描區域 ${k+1}/${rects.length}`;await new Promise(resolve=>setTimeout(resolve,10));try{const res=await worker.recognize(canvas,{}, {tsv:true});candidates.push(...parseTSV(res.data?.tsv,rect,canvas,minLength));}catch(e){}done++;$('progressBar').style.width=Math.round(done/total*100)+'%';}output.push(...chooseCandidates(candidates,p));}items=items.filter(i=>i.manual);items.push(...output);let added=0;for(const item of output){if(item.status==='matched'&&!presence.has(item.matchedId)){presence.add(item.matchedId);added++;}}save();$('progressText').textContent=`掃描完成：成功比對 ${output.filter(i=>i.status==='matched').length} 筆，待確認 ${output.filter(i=>i.status==='pending').length} 筆`;$('progressBar').style.width='100%';refresh();toast(`已新增 ${added} 位出席；請檢查照片是否有漏辨的學號`);}catch(e){$('progressText').textContent='辨識失敗：'+e.message;toast('辨識失敗：'+e.message);}finally{if(worker)await worker.terminate().catch(()=>{});running=false;renderPhoto();}}
+
+function aiRects(photo){
+const r=photo.scanArea||{x:0,y:0,w:1,h:1};
+const depth=$('scanDepth').value;
+const rects=[r];
+const tile=(x,y,w,h)=>({x:r.x+r.w*x,y:r.y+r.h*y,w:r.w*w,h:r.h*h});
+if(depth==='sequential'){rects.push(tile(0,0,.60,1),tile(.40,0,.60,1));}
+if(depth==='enhanced'){for(const y of [0,.40])for(const x of [0,.40])rects.push(tile(x,y,.60,.60));}
+if(depth==='precision'){for(const y of [0,.30,.60])for(const x of [0,.40])rects.push(tile(x,y,.60,.40));}
+return rects;
+}
+function aiCanvas(photo,rect){const image=photo.image,sw=image.naturalWidth*rect.w,sh=image.naturalHeight*rect.h,scale=Math.min(3.2,2500/Math.max(sw,sh));const canvas=document.createElement('canvas');canvas.width=Math.round(Math.max(64,sw*scale));canvas.height=Math.round(Math.max(64,sh*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,image.naturalWidth*rect.x,image.naturalHeight*rect.y,sw,sh,0,0,canvas.width,canvas.height);return canvas;}
+function aiPrompt(){return `請逐行、逐字辨識這張台灣教室白板照片中所有獨立手寫的學號。學生可能隨意在各種位置書寫，排列不整齊，請仔細查看上下左右和小字。只找數字學號，忽略名字、標題、日期、照片外的背景。常見學號是 C 加 9 位數字，例如 C115118202。保留原始數字順序，不要根據常見學號樣式猜測或擅自改寫。如果一個數字不清楚，可填 ?。若看不到清楚位置也要把可讀出的數字記錄下來。
+回覆必須是 JSON 物件：{"records":[{"number":"C115118202","certainty":"clear","box":[ymin,xmin,ymax,xmax]}]}。box 只框出該學號，四值為 0～1000 的圖片相對座標；看不出位置可設 null。certainty 僅能 clear 或 uncertain。每個不同位置的學號都列入，即使寫得小、歪或被姓名隔開。無法確定時不要捏造數字，不要根據學號清單猜測。不可加入解釋文字。`;}
+
+function cancelError(){const e=new Error('辨識已取消');e.name='AbortError';return e;}
+function ensureActive(signal){if(signal?.aborted)throw cancelError();}
+function waitMs(ms,signal){return new Promise((resolve,reject)=>{if(signal?.aborted){reject(cancelError());return;}const done=()=>{signal?.removeEventListener('abort',onAbort);resolve();};const onAbort=()=>{clearTimeout(timer);signal?.removeEventListener('abort',onAbort);reject(cancelError());};const timer=setTimeout(done,ms);signal?.addEventListener('abort',onAbort,{once:true});});}
+async function aiRequestOnce(base64,apiKey,model,signal,where,attempt,prompt){ensureActive(signal);try{const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{role:'user',parts:[{inline_data:{mime_type:'image/jpeg',data:base64}},{text:prompt||aiPrompt()}]}],generationConfig:{responseMimeType:'application/json',temperature:0,maxOutputTokens:8192}}),signal});const payload=await response.json().catch(()=>({}));ensureActive(signal);if(!response.ok){const e=Error('Gemini HTTP '+response.status+'：'+(payload.error?.message||'無法存取 API'));e.status=response.status;throw e;}const value=(payload.candidates||[]).flatMap(c=>c.content?.parts||[]).map(p=>p.text||'').join('').trim();if(!value)throw Error('Gemini 未回傳辨識結果');let json;try{json=JSON.parse(value.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''));}catch(e){throw Error('AI 回傳格式不是合法 JSON');}if(!Array.isArray(json.records))throw Error('AI 回傳缺少 records 陣列');return json.records;}catch(e){if(signal.aborted)throw cancelError();if(e.name==='TypeError')throw Error('無法連接 Gemini：'+e.message);throw e;}}
+async function aiRequest(canvas,apiKey,model,signal,where,prompt){ensureActive(signal);const base64=canvas.toDataURL('image/jpeg',.92).split(',')[1];const models=[model];if($('fallback503').checked){for(const m of ['gemini-3.6-flash','gemini-3.1-flash-lite','gemini-2.5-flash'])if(!models.includes(m))models.push(m);}let lastError;for(let m=0;m<models.length;m++){for(let attempt=1;attempt<=2;attempt++){ensureActive(signal);try{return await aiRequestOnce(base64,apiKey,models[m],signal,where,attempt,prompt);}catch(e){if(e.name==='AbortError')throw e;lastError=e;if(e.status!==503)throw e;if(attempt===1){await waitMs(3000,signal);}else if(m<models.length-1){await waitMs(1500,signal);}}}}throw lastError;}
+
+function aiCandidates(records,rect){const out=[];for(const entry of records){const raw=String(entry.number??entry.id??'').normalize('NFKC').toUpperCase().replace(/[\s－–—\-]/g,'');const token=raw.replace(/^C/,'').replace(/[^0-9?]/g,'');if(!/^[0-9?]{6,12}$/.test(token)||(token.match(/\d/g)||[]).length<5)continue;let box=null;const b=entry.box??entry.box_2d??null;if(Array.isArray(b)&&b.length===4&&b.every(v=>Number.isFinite(Number(v)))){const yn=clamp(Number(b[0])/1000),xn=clamp(Number(b[1])/1000),yx=clamp(Number(b[2])/1000),xx=clamp(Number(b[3])/1000);if(yx>yn&&xx>xn){const padX=Math.min(.012,(xx-xn)*.1),padY=Math.min(.02,(yx-yn)*.25),x=clamp(rect.x+rect.w*(xn-padX)),y=clamp(rect.y+rect.h*(yn-padY));box={x,y,w:Math.max(.01,clamp(rect.x+rect.w*(xx+padX))-x),h:Math.max(.008,clamp(rect.y+rect.h*(yx+padY))-y)};}}out.push({raw,number:token.replace(/[^0-9]/g,''),uncertain:entry.certainty!=='clear'||token.includes('?')||!box,box,full:!token.includes('?')&&roster.some(r=>numericID(r.id)===token),confidence:entry.certainty==='clear'?99:20});}return out;}
+function sameSpot(a,b){
+if(!a.box||!b.box)return false;
+const p=a.box,q=b.box;
+const px=p.x+p.w/2,py=p.y+p.h/2,qx=q.x+q.w/2,qy=q.y+q.h/2;
+const dx=Math.abs(px-qx),dy=Math.abs(py-qy);
+const xlimit=Math.max(.019,Math.min(p.w,q.w)*.36);
+const ylimit=Math.max(.007,Math.min(.013,Math.min(p.h,q.h)*.37));
+if(dx>xlimit||dy>ylimit)return false;
+const ox=Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x));
+const oy=Math.max(0,Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y));
+if(ox/Math.min(p.w,q.w)<.36||oy/Math.min(p.h,q.h)<.55)return false;
+const first=String(a.raw||'').replace(/^C(?=\d)/,'');
+const second=String(b.raw||'').replace(/^C(?=\d)/,'');
+if(/^\d{8,12}$/.test(first)&&/^\d{8,12}$/.test(second)&&first!==second&&dy>.007)return false;
+return true;
+}
+function compatibleReading(full,partial){
+const a=String(full).replace(/^C(?=\d)/,'');
+const b=String(partial).replace(/^C(?=\d)/,'');
+if(!/^\d{8,12}$/.test(a)||!/^\d[\d?]{5,11}$/.test(b)||b.length>a.length)return false;
+for(let i=0;i<b.length;i++)if(b[i]!=='?'&&b[i]!==a[i])return false;
+return true;
+}
+function chooseAICandidates(candidates,photoIndex){
+const groups=[];
+const ordered=[...candidates].sort((a,b)=>Number(Boolean(b.box))-Number(Boolean(a.box))||Number(b.full)-Number(a.full));
+for(const c of ordered){
+let group=null;
+if(c.box)group=groups.find(g=>sameSpot(g[0],c)&&g.every(v=>!v.box||sameSpot(v,c)));
+if(!group&&!c.box)group=groups.find(g=>g.some(v=>!v.box&&v.raw===c.raw));
+if(group)group.push(c);else groups.push([c]);
+}
+const output=[];
+for(const group of groups){
+const votes=new Map();
+for(const g of group){const token=g.raw.replace(/^C(?=\d)/,'');votes.set(token,(votes.get(token)||0)+(g.uncertain?1:3));}
+const readings=[...votes.keys()].sort((a,b)=>votes.get(b)-votes.get(a));
+const fullReads=readings.filter(r=>/^\d{8,12}$/.test(r)&&byNumeric(r));
+const uniqueFull=[...new Set(fullReads)];
+const definite=uniqueFull.length===1?uniqueFull[0]:'';
+const allCompatible=Boolean(definite)&&readings.every(r=>compatibleReading(definite,r));
+const original=allCompatible?definite:readings[0];
+const candidate=group.filter(g=>g.raw.replace(/^C(?=\d)/,'')===original).sort((a,b)=>Number(a.uncertain)-Number(b.uncertain))[0]||group[0];
+const clear=group.some(g=>g.raw.replace(/^C(?=\d)/,'')===original&&!g.uncertain);
+const item={key:key(),photoIndex,box:candidate.box||group.find(g=>g.box)?.box||null,status:'pending',raw:original,firstRead:original,readID:original.replace(/[^0-9]/g,''),matchedId:'',suggested:'',reason:'',manual:false,verified:false,reviewed:false,readings,scanCount:group.length,readType:'unknown'};
+markByToken(item,original);
+if(allCompatible&&clear&&item.box&&item.status==='matched'){
+item.readType='partial-compatible';
+item.reason=readings.length>1?'完整學號與截短／不清楚讀數相容，已依完整學號初步匹配（請核對原圖）':'AI 初讀完整學號符合名單（請核對原圖）';
+}else if(readings.length>1){
+item.status='pending';item.matchedId='';item.readType='conflict';
+item.suggested=byNumeric(original)?.id||suggestions(original)[0]||'';
+item.reason='同一候選位置存在不同讀數：'+readings.join(' / ')+'，請核對照片';
+}else if(!clear||original.includes('?')){
+item.status='pending';item.matchedId='';item.readType='uncertain';item.reason='初讀有不清楚的數字，保留候選，請核對';
+}else if(!item.box){
+item.status='pending';item.matchedId='';item.readType='unlocated';item.reason='找到完整候選學號，但未取得可靠照片位置，請核對';
+}else if(item.status==='matched'){
+item.readType='single';item.reason='AI 初讀學號完整符合名單（尚未經人工核對）';
+}else item.readType='unmatched';
+item.initialMatched=item.status==='matched';
+output.push(item);
+}
+for(let a=0;a<output.length;a++)for(let b=a+1;b<output.length;b++){
+const x=output[a],y=output[b];
+if(!x.box||!y.box||!x.matchedId||!y.matchedId||x.matchedId===y.matchedId)continue;
+const dx=Math.abs(x.box.x+x.box.w/2-y.box.x-y.box.w/2);
+const dy=Math.abs(x.box.y+x.box.h/2-y.box.y-y.box.h/2);
+if(dx<.019&&dy<.008){
+for(const item of [x,y]){item.status='pending';item.reason='附近有另一個不同完整學號，可能是同一位置讀數衝突；請核對照片';item.readType='near-conflict';item.matchedId='';}
+}
+}
+return output;
+}
+
+function mergeAIItems(output){
+const manual=items.filter(i=>i.manual||i.reviewed);
+const filtered=output.filter(item=>!manual.some(prev=>prev.photoIndex===item.photoIndex&&prev.box&&item.box&&overlap(prev,item)));
+items=[...manual,...filtered];
+}
+
+function makeVerificationSheet(batch){
+const colW=480,rowH=170,cols=2,rows=Math.ceil(batch.length/cols),canvas=document.createElement('canvas');
+canvas.width=colW*cols;canvas.height=rowH*rows;
+const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+const slots=[];
+for(let i=0;i<batch.length;i++){
+const item=batch[i],photo=photos[item.photoIndex],b=item.box,slot='S'+(i+1),cx=i%cols*colW,cy=Math.floor(i/cols)*rowH;
+ctx.fillStyle='#eff4ff';ctx.fillRect(cx+2,cy+2,colW-4,rowH-4);
+ctx.fillStyle='#17375f';ctx.font='bold 24px system-ui';ctx.fillText(slot,cx+12,cy+31);
+const w=photo.image.naturalWidth,h=photo.image.naturalHeight;
+const padX=Math.max(b.w*.32,.025),padY=Math.max(b.h*.80,.012);
+const sx=Math.max(0,(b.x-padX)*w),sy=Math.max(0,(b.y-padY)*h),ex=Math.min(w,(b.x+b.w+padX)*w),ey=Math.min(h,(b.y+b.h+padY)*h);
+const dx=cx+57,dy=cy+14,dw=colW-70,dh=rowH-26;
+ctx.fillStyle='white';ctx.fillRect(dx,dy,dw,dh);
+const scale=Math.min(dw/(ex-sx),dh/(ey-sy));
+ctx.drawImage(photo.image,sx,sy,ex-sx,ey-sy,dx+(dw-(ex-sx)*scale)/2,dy+(dh-(ey-sy)*scale)/2,(ex-sx)*scale,(ey-sy)*scale);
+slots.push({slot,item});
+}
+return {canvas,slots};
+}
+function verifyPrompt(){return `你收到一張由多個局部照片組成的拼圖，每個小格有 S1、S2... 標籤。每個格子中可能有一個手寫學號，請獨立、仔細重新辨識每一格中最中央的學號。只轉錄中央的手寫數字，不要讀姓名，也不要讀鄰格。忽略學號前綴 C。不要憑學號規律猜測補字；若部分看不清，用 ? 代替。只回傳嚴格 JSON，例如 {"records":[{"slot":"S1","number":"115118202","certainty":"clear"},{"slot":"S2","number":"11511?203","certainty":"uncertain"}]}。必須依標籤一一輸出，若真的沒有可讀學號，number 為空字串。只有每一位都清楚時才標 clear。`}
+async function verifyAICandidates(output,apiKey,model,signal,onStatus){
+const candidates=output.filter(i=>i.box&&!i.manual);
+const batches=[];
+for(let k=0;k<candidates.length;k+=6)batches.push(candidates.slice(k,k+6));
+let verified=0;
+for(let bi=0;bi<batches.length;bi++){
+ensureActive(signal);
+const {canvas,slots}=makeVerificationSheet(batches[bi]);
+onStatus(bi+1,batches.length);
+let records=[];
+try{records=await aiRequest(canvas,apiKey,model,signal,'二次核對 '+(bi+1),verifyPrompt());}
+catch(e){if(e.name==='AbortError')throw e;for(const {item} of slots)item.reason+='；二次複核失敗，保留初讀結果';continue;}
+for(const {slot,item} of slots){
+const v=records.find(x=>String(x.slot||'').trim().toUpperCase()===slot);
+const second=String(v?.number||'').normalize('NFKC').replace(/^C(?=\d)/i,'').replace(/[^\d?]/g,'');
+const original=String(item.firstRead||item.raw).replace(/^C(?=\d)/i,'').replace(/[^\d?]/g,'');
+item.secondRead=second;
+const secondHit=byNumeric(second);
+const firstHit=byNumeric(original);
+const clear=v?.certainty==='clear'&&!second.includes('?');
+if(clear&&secondHit&&firstHit&&secondHit.id===firstHit.id){
+item.verified=true;
+item.status='matched';
+item.matchedId=firstHit.id;
+item.suggested=firstHit.id;
+item.reason='AI 初讀與局部複核一致（請仍以照片核實）';
+verified++;
+}else if(clear&&secondHit&&firstHit&&secondHit.id!==firstHit.id){
+item.status='pending';
+item.matchedId='';
+item.suggested=firstHit.id;
+item.verified=false;
+item.reason='兩次結果衝突：初讀 '+original+'；複核 '+second+'，請人工決定';
+}else if(clear&&secondHit&&!firstHit){
+item.status='pending';
+item.matchedId='';
+item.suggested=secondHit.id;
+item.verified=false;
+item.reason='局部複核找到名單學號 '+second+'，初讀 '+original+'，請核對照片';
+}else if(item.status==='matched'){
+item.reason='AI 初讀符合名單，局部複核無法辨識；初讀結果保留，建議人工核對';
+}else{
+item.reason+='；局部複核讀到 '+(second||'無法辨識')+'，請人工核對';
+}
+}
+}
+return verified;
+}
+
+function retryPrompt(){return `這是一張依 S1、S2 等標記的手寫學號局部圖片拼圖。請獨立閱讀每個小格最中央的一組手寫學號。只讀數字，忽略字母 C 和姓名。不要因為常見學號的相似數字就補字，也不要把附近姓名的筆畫當成數字。只輸出 JSON：{"records":[{"slot":"S1","number":"114118202","certainty":"clear"}]}。每格都輸出一筆，完全讀不到填空字串，有任何不確定數字以 ? 取代，certainty 設 uncertain。不要輸出說明。`}
+async function retryPending(){
+if(running)return;
+if(!photos.length||!roster.length){toast('請先匯入名單並上傳照片');return;}
+if($('ocrMode').value!=='cloud'){toast('局部 AI 補辨需選擇 AI 視覺辨識引擎');return;}
+const apiKey=$('geminiKey').value.trim();
+if(!apiKey){toast('請輸入 Gemini API Key');return;}
+if(!$('allowCloud').checked){toast('請先確認允許雲端辨識');return;}
+const pending=items.filter(i=>i.status==='pending'&&i.box);
+if(!pending.length){toast('目前沒有帶照片位置的待確認項目。漏掉的位置請使用「手動框選學號」。');return;}
+const controller=new AbortController();scanController=controller;running=true;
+$('progressWrap').hidden=false;$('cancelOCR').hidden=false;renderPhoto();
+const started=Date.now(),batches=[];
+for(let i=0;i<pending.length;i+=4)batches.push(pending.slice(i,i+4));
+let completed=0;const errors=[];
+const ticker=setInterval(()=>{$('progressText').textContent='局部補辨 '+completed+'/'+batches.length+' 組，已等待 '+Math.floor((Date.now()-started)/1000)+' 秒（可手動取消）';$('progressBar').style.width=Math.round(completed/batches.length*100)+'%';},1000);
+try{
+for(let bi=0;bi<batches.length;bi++){
+ensureActive(controller.signal);
+const {canvas,slots}=makeVerificationSheet(batches[bi]);
+try{
+const records=await aiRequest(canvas,apiKey,$('aiModel').value,controller.signal,'局部補辨 '+(bi+1),retryPrompt());
+ensureActive(controller.signal);
+for(const {slot,item} of slots){
+const v=records.find(x=>String(x.slot||'').toUpperCase()===slot);
+const raw=String(v?.number||'').normalize('NFKC').toUpperCase().replace(/^C(?=\d)/,'').replace(/[^0-9?]/g,'');
+item.secondRead=raw;
+const hit=byNumeric(raw);
+if(hit&&v?.certainty==='clear'&&!raw.includes('?')){
+item.suggested=hit.id;
+item.reason='局部補辨可能為 '+numericID(hit.id)+'（'+hit.name+'）；請點照片核對後按「確認出席 1」';
+}else if(raw){
+const near=suggestions(raw);
+item.suggested=near[0]||item.suggested||'';
+item.reason='局部補辨讀到 '+raw+(near.length?'；可能學號：'+near.map(numericID).join('、'):'；目前未符合名單')+'，請人工確認';
+}else item.reason='局部補辨仍無法讀出完整學號；請查看放大照片或手動輸入';
+item.status='pending';item.verified=false;item.matchedId='';
+}
+}catch(e){if(e.name==='AbortError')throw e;errors.push('第 '+(bi+1)+' 組：'+e.message);}
+completed++;
+}
+ensureActive(controller.signal);
+$('progressText').textContent='局部補辨完成：已處理 '+pending.length+' 筆待確認，仍需人工核對 · 耗時 '+Math.floor((Date.now()-started)/1000)+' 秒'+(errors.length?'；失敗 '+errors.length+' 組':'');
+$('progressBar').style.width='100%';refresh();toast('局部補辨完成，請逐筆核對候選後再登記');
+}catch(e){$('progressText').textContent=e.name==='AbortError'?'局部補辨已取消，已完成的補讀結果保留':'局部補辨失敗：'+e.message;toast('局部補辨中止：'+e.message);}
+finally{clearInterval(ticker);running=false;scanController=null;$('cancelOCR').hidden=true;renderPhoto();}
+}
+function exportOCRReport(){
+const rows=[['照片','位置','初讀數字','補讀數字','名單匹配學號','狀態','可能學號','說明','讀數類型','原始全部讀數','候選次數','座標 x','座標 y','座標 w','座標 h','失敗區域'],...sortedItems().map(i=>[i.photoIndex+1,labelPosition(i),i.firstRead||i.raw,i.secondRead||'',i.matchedId||'',i.status,suggestions(i.secondRead||i.firstRead||i.raw).map(numericID).join(' / '),i.reason,i.readType||'',(i.readings||[]).join(' / '),i.scanCount||1,i.box?.x??'',i.box?.y??'',i.box?.w??'',i.box?.h??'','']),...failedJobs.map(j=>[j.p+1,'掃描失敗','','','','failed','','請使用補掃失敗區域','','','',j.rect.x,j.rect.y,j.rect.w,j.rect.h,j.error||'未回傳詳細錯誤'])];
+download('學號辨識診斷.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('已匯出辨識診斷 CSV，不含 API Key');
+}
+async function importDiagnosticFile(file){
+if(!file)return;
+if(running){toast('辨識執行中，無法匯入診斷');return;}
+if(!roster.length||!photos.length){toast('請先匯入固定名單，再上傳當時使用的原始照片');return;}
+try{
+const text=(await file.text()).replace(/^\ufeff/,''),rows=parseDelimited(text,',');
+const header=rows.shift()||[];
+const cols=Object.fromEntries(header.map((value,index)=>[value.trim(),index]));
+for(const required of ['照片','位置','初讀數字','名單匹配學號','狀態','座標 x','座標 y','座標 w','座標 h'])if(cols[required]===undefined)throw Error('診斷 CSV 缺少欄位：'+required);
+const value=(row,col)=>String(row[cols[col]]??'').trim();
+const restored=[],failures=[],raws=photos.map(()=>[]);
+for(const row of rows){
+const p=Number(value(row,'照片'))-1;
+if(!Number.isInteger(p)||p<0||p>=photos.length)continue;
+const values=['座標 x','座標 y','座標 w','座標 h'].map(k=>Number(value(row,k)));
+const box=values.every(Number.isFinite)&&values[2]>.001&&values[3]>.001?{x:clamp(values[0]),y:clamp(values[1]),w:clamp(values[2],0,1-values[0]),h:clamp(values[3],0,1-values[1])}:null;
+const status=value(row,'狀態').toLowerCase();
+if(status==='failed'){
+if(box){const rects=aiRects(photos[p]),i=rects.findIndex(r=>Math.abs(r.x-box.x)<.002&&Math.abs(r.y-box.y)<.002&&Math.abs(r.w-box.w)<.002&&Math.abs(r.h-box.h)<.002);failures.push({p,i:i<0?0:i,rect:box,error:value(row,'失敗區域')||'匯入的失敗區域'});}
+continue;
+}
+if(!['matched','pending','ignored'].includes(status))continue;
+const first=value(row,'初讀數字'),second=value(row,'補讀數字'),hit=byNumeric(value(row,'名單匹配學號'));
+const readings=(value(row,'原始全部讀數')||first).split(/\s*\/\s*/).map(v=>v.trim()).filter(Boolean);
+for(const read of readings){const token=read.toUpperCase().replace(/^C(?=\d)/,'').replace(/[^0-9?]/g,'');if(!/^[0-9?]{6,12}$/.test(token))continue;raws[p].push({raw:token,number:token.replace(/\D/g,''),uncertain:token.includes('?')||!box,box,full:!token.includes('?')&&Boolean(byNumeric(token)),confidence:token.includes('?')?20:99});}
+const isMatch=status==='matched'&&!!hit;
+const item={key:key(),photoIndex:p,box,status:isMatch?'matched':status==='ignored'?'ignored':'pending',raw:first,firstRead:first,secondRead:second||undefined,readID:first.replace(/^C(?=\d)/i,'').replace(/[^0-9]/g,''),matchedId:isMatch?hit.id:'',suggested:isMatch?hit.id:suggestions(first)[0]||'',reason:value(row,'說明')||'由診斷 CSV 還原',readType:value(row,'讀數類型')||'imported',readings,scanCount:Number(value(row,'候選次數'))||1,initialMatched:isMatch,manual:false,verified:second&&numericID(second)===numericID(first)&&isMatch,reviewed:false};
+restored.push(item);
+}
+if(!restored.length)throw Error('沒有讀到可還原的學號紀錄');
+if(items.length&&!confirm('要使用這份診斷 CSV 還原辨識結果嗎？目前頁面的 AI 候選標記會被取代，人工出席勾選會保留。'))return;
+items=restored;failedJobs=failures;lastRawCandidates=raws;selectedItem=null;showAll=false;
+activePresenceRebuild();save();refresh();
+$('progressWrap').hidden=false;$('progressBar').style.width='100%';
+$('progressText').textContent='已從診斷 CSV 還原 '+restored.length+' 筆候選，'+failures.length+' 個失敗區域；可直接人工核對，不需重跑 Gemini';
+toast('診斷匯入完成，請核對照片後再匯出出席');
+}catch(e){toast('匯入失敗：'+e.message);}
+}
+async function scanSelectedArea(){
+if(running)return;
+if(!photos.length||!roster.length){toast('請先匯入名單及照片');return;}
+const p=selectedPhoto,rect=photos[p].scanArea;
+if(!rect){toast('先在照片上按「框選辨識範圍」，圈住要補掃的一小區');return;}
+const apiKey=$('geminiKey').value.trim();
+if(!apiKey||!$('allowCloud').checked){toast('請輸入 Gemini API Key 並同意雲端辨識');return;}
+const controller=new AbortController();scanController=controller;running=true;
+$('progressWrap').hidden=false;$('cancelOCR').hidden=false;$('progressBar').style.width='10%';
+const started=Date.now();renderPhoto();
+const ticker=setInterval(()=>{$('progressText').textContent='單一框選區域補掃中 · 已等待 '+Math.floor((Date.now()-started)/1000)+' 秒，可手動取消';},1000);
+try{
+const records=await aiRequest(aiCanvas(photos[p],rect),apiKey,$('aiModel').value,controller.signal,'單一框選區域補掃');ensureActive(controller.signal);
+if(!lastRawCandidates[p])lastRawCandidates[p]=[];
+lastRawCandidates[p].push(...aiCandidates(records,rect));
+const output=[];for(let i=0;i<photos.length;i++)output.push(...chooseAICandidates(lastRawCandidates[i]||[],i));
+mergeAIItems(output);activePresenceRebuild();save();refresh();
+$('progressBar').style.width='100%';$('progressText').textContent='單一框選區域補掃完成，找到 '+records.length+' 筆讀數 · 耗時 '+Math.floor((Date.now()-started)/1000)+' 秒';
+toast('局部補掃完成，請核對新增候選');
+}catch(e){$('progressText').textContent=e.name==='AbortError'?'已取消補掃':'局部補掃失敗：'+e.message;toast(e.status===429?'Gemini 額度不足，請查詢配額，暫勿反覆重試':'局部補掃失敗：'+e.message);}
+finally{clearInterval(ticker);running=false;scanController=null;$('cancelOCR').hidden=true;renderPhoto();}
+}
+function updateFailures(){
+$('retryFailures').disabled=running||!failedJobs.length;
+$('retryFailures').textContent=failedJobs.length?'補掃失敗區域（'+failedJobs.length+'）':'補掃失敗區域';
+$('failureDetail').textContent=failedJobs.length?'失敗區域：'+failedJobs.map(j=>'照片 '+(j.p+1)+' 區域 '+(j.i+1)+'：'+(j.error||'請求失敗')).join('；'):'本次沒有記錄到掃描區域失敗';
+const quota=failedJobs.some(j=>/HTTP\s*429|quota|額度不足/i.test(j.error||''));
+$('quotaNotice').hidden=!quota;
+$('quotaNotice').textContent=quota?'檢測到 Gemini HTTP 429：可能已達請求速率或帳戶配額上限。系統保留已辨識的結果，不會自動重試。請到 Google AI Studio 檢查用量與限額，確認恢復後再按「補掃失敗區域」；你也可以先匯入診斷 CSV，人工處理剩下的學號。':'';
+}
+async function retryFailedRegions(){
+if(running||!failedJobs.length)return;
+if(failedJobs.some(j=>/HTTP\s*429|quota|額度不足/i.test(j.error||''))&&!confirm('部分區域因 Gemini HTTP 429 失敗。請確認 API 配額已恢復；立即重試可能再次失敗並耗費額度。確定現在補掃嗎？'))return;
+if(!photos.length||!roster.length){toast('請先匯入名單並上傳照片');return;}
+const apiKey=$('geminiKey').value.trim();
+if(!apiKey||!$('allowCloud').checked){toast('請輸入 API Key 並同意雲端辨識');return;}
+const controller=new AbortController();scanController=controller;running=true;
+$('progressWrap').hidden=false;$('cancelOCR').hidden=false;renderPhoto();
+const jobs=[...failedJobs];const newFailures=[];let completed=0;let quotaStop=false;const started=Date.now();
+const ticker=setInterval(()=>{$('progressText').textContent='補掃失敗區域 '+completed+'/'+jobs.length+' · 已等待 '+Math.floor((Date.now()-started)/1000)+' 秒';$('progressBar').style.width=Math.round(completed/jobs.length*100)+'%';},1000);
+try{
+for(const job of jobs){
+ensureActive(controller.signal);
+if(quotaStop){newFailures.push({...job,error:"Gemini HTTP 429：前一個區域已達額度，暫停後續補掃"});completed++;continue;}
+try{
+const res=await aiRequest(aiCanvas(photos[job.p],job.rect),apiKey,$('aiModel').value,controller.signal,'失敗區域補掃');
+ensureActive(controller.signal);
+lastRawCandidates[job.p].push(...aiCandidates(res,job.rect));
+}catch(e){if(e.name==='AbortError')throw e;newFailures.push({...job,error:e.message});if(e.status===429)quotaStop=true;}
+completed++;
+}
+ensureActive(controller.signal);
+failedJobs=newFailures;
+const output=[];
+for(let p=0;p<photos.length;p++)output.push(...chooseAICandidates(lastRawCandidates[p]||[],p));
+mergeAIItems(output);
+activePresenceRebuild();save();refresh();
+$('progressBar').style.width='100%';
+$('progressText').textContent='失敗區域補掃完成：仍失敗 '+failedJobs.length+' 區 · 目前出席 '+presence.size+' 位 · 耗時 '+Math.floor((Date.now()-started)/1000)+' 秒';
+updateFailures();
+}catch(e){$('progressText').textContent=e.name==='AbortError'?'補掃已取消':'補掃失敗：'+e.message;}
+finally{clearInterval(ticker);running=false;scanController=null;$('cancelOCR').hidden=true;updateFailures();renderPhoto();}
+}
+function activePresenceRebuild(){
+const next=new Set(items.filter(i=>i.status==='matched').map(i=>i.matchedId).filter(Boolean));
+for(const [id,on] of Object.entries(manualEdits)){if(on)next.add(id);else next.delete(id);}
+presence=next;
+}
+
+async function recognizeCloud(){
+if(running)return;
+if(!roster.length){toast('請先匯入固定名單');return;}
+if(!photos.length){toast('請先上傳照片');return;}
+const apiKey=$('geminiKey').value.trim();
+if(!apiKey){toast('請先填入 Gemini API 金鑰');return;}
+if(!$('allowCloud').checked){toast('請先確認照片資料可以送至雲端 AI 處理');return;}
+const controller=new AbortController();
+scanController=controller;
+running=true;
+$('progressWrap').hidden=false;
+$('progressBar').style.width='0%';
+$('cancelOCR').hidden=false;
+renderPhoto();
+const jobs=[];
+const results=photos.map(()=>[]);
+for(let p=0;p<photos.length;p++){
+const rects=aiRects(photos[p]);
+for(let i=0;i<rects.length;i++)jobs.push({p,i,rect:rects[i],count:rects.length});
+}
+const total=jobs.length;
+const selectedDepth=$('scanDepth').value;
+const concurrency=['enhanced','precision'].includes(selectedDepth)?2:1;
+const started=Date.now();
+let finished=0,active=0,next=0,quotaStop=false;const failures=[];
+let verifyPhase=false;
+const showProgress=()=>{
+if(verifyPhase)return;
+const elapsed=Math.floor((Date.now()-started)/1000);
+$('progressBar').style.width=Math.round(finished/total*100)+'%';
+$('progressText').textContent='AI 辨識：已完成 '+finished+'/'+total+' 區 · 處理中 '+active+' 區 · 已用 '+elapsed+' 秒'+(concurrency>1?' · 並行模式':'');
+};
+showProgress();
+const ticker=setInterval(showProgress,1000);
+const task=async()=>{
+while(next<jobs.length&&!quotaStop){
+ensureActive(controller.signal);
+const job=jobs[next++];
+const where='照片 '+(job.p+1)+'/'+photos.length+'，區域 '+(job.i+1)+'/'+job.count;
+active++;
+showProgress();
+try{
+const canvas=aiCanvas(photos[job.p],job.rect);
+const found=await aiRequest(canvas,apiKey,$('aiModel').value,controller.signal,where);
+ensureActive(controller.signal);
+results[job.p].push(...aiCandidates(found,job.rect));
+}catch(e){if(e.name==='AbortError')throw e;failures.push({...job,error:e.message});if(e.status===429)quotaStop=true;
+}finally{
+finished++;
+active--;
+showProgress();
+}
+}
+};
+try{
+await Promise.all(Array.from({length:Math.min(concurrency,total)},task));
+ensureActive(controller.signal);
+if(quotaStop){for(let k=next;k<jobs.length;k++)failures.push({...jobs[k],error:"Gemini HTTP 429：額度不足，暫停後續掃描"});}
+const output=[];
+for(let p=0;p<photos.length;p++)output.push(...chooseAICandidates(results[p],p));
+if(!output.length&&failures.length)throw Error(failures[0].error||'所有區域都失敗');
+verifyPhase=true;
+if($('verifyMode').value==='on'&&output.length){
+await verifyAICandidates(output,apiKey,$('aiModel').value,controller.signal,(i,n)=>{$('progressText').textContent='二次核對：第 '+i+'/'+n+' 組候選學號 · 已用 '+Math.floor((Date.now()-started)/1000)+' 秒';});
+}else{
+for(const item of output){if(item.status==='matched')item.reason='AI 初讀明確符合名單（未做二次複核）';}
+}
+ensureActive(controller.signal);
+lastRawCandidates=results.map(r=>[...r]);failedJobs=failures.map(j=>({...j}));
+const before=new Set(presence);
+mergeAIItems(output);
+activePresenceRebuild();
+const added=[...presence].filter(id=>!before.has(id)).length;
+save();
+$('progressBar').style.width='100%';
+const expect=Number($('expectedCount').value)||0;const recognized=new Set(items.filter(i=>i.status==='matched').map(i=>i.matchedId)).size;const verified=items.filter(i=>i.verified&&i.status==='matched').length;const gap=expect?Math.max(0,expect-recognized):0;$('progressText').textContent='完成：共找到 '+items.length+' 個候選 · 目前名單匹配 '+recognized+' 位 · 二次一致 '+verified+' 筆 · 待確認 '+items.filter(i=>i.status==='pending').length+' 筆'+(expect?' · 預計 '+expect+' 筆，尚有 '+gap+' 筆未匹配':'')+(failures.length?' · 失敗 '+failures.length+' 區':'')+' · 耗時 '+Math.floor((Date.now()-started)/1000)+' 秒';
+refresh();
+toast('AI 辨識完成，新增 '+added+' 位出席'+(failures.length?'；部分區域失敗，請檢查結果':''));
+}catch(e){
+controller.abort();
+$('progressText').textContent=e.name==='AbortError'?'已取消辨識，原有名單與出席紀錄不變':'AI 辨識失敗：'+e.message;
+toast(e.name==='AbortError'?'已取消辨識':'AI 失敗：'+e.message);
+}finally{
+clearInterval(ticker);
+running=false;
+scanController=null;
+$('cancelOCR').hidden=true;
+updateFailures();
+renderPhoto();
+}
+}
+
+function recognize(){return $('ocrMode').value==='cloud'?recognizeCloud():recognizeLocal();}
+function confirmItem(id,itemKey){const item=getItem(itemKey);const student=roster.find(r=>r.id===id);if(!item||!student){toast('請先選擇固定名單內的學生');return;}item.status='matched';item.matchedId=id;item.readID=numericID(id);item.suggested=id;item.reason='人工核對確認出席';item.reviewed=true;presence.add(id);manualEdits[id]=true;save();refresh();toast(`${student.name} 已設為出席 1`);}
+function editItem(itemKey){const item=getItem(itemKey);if(!item)return;const value=prompt(`照片 ${item.photoIndex+1} · ${labelPosition(item)}：請輸入照片中的數字學號（可含 C）`,item.raw||'');if(value===null)return;markByToken(item,value,true);item.reviewed=true;if(item.status==='matched'){presence.add(item.matchedId);manualEdits[item.matchedId]=true;}save();refresh();toast(item.status==='matched'?'學號完全符合名單，已設為出席 1':'學號未完全對上，請再人工確認');}
+function ignoreItem(itemKey){const item=getItem(itemKey);if(!item)return;if(item.status==='ignored'){markByToken(item,item.raw,item.manual);}else{item.status='ignored';item.reason='已人工略過，不列為出席';}item.reviewed=true;refresh();}
+function removeItem(itemKey){const item=getItem(itemKey);if(!item||!confirm(`刪除照片 ${item.photoIndex+1} 的這個標記？`))return;items=items.filter(i=>i.key!==itemKey);if(selectedItem===itemKey)selectedItem=null;refresh();}
+function csvCell(value){const text=String(value??'');const safe=/^[=+@\-\t\r]/.test(text)?"'"+text:text;return /[",\r\n]/.test(safe)?'"'+safe.replace(/"/g,'""')+'"':safe;}
+function exportRows(){return [['學號','姓名','出席'],...roster.map(r=>[r.id,r.name,presence.has(r.id)?1:null])];}
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function checkExport(){if(!roster.length){toast('請先匯入名單');return false;}const pending=items.filter(i=>i.status==='pending').length;return !pending||confirm(`還有 ${pending} 筆數字學號待確認。要先匯出目前的出席紀錄（有出席為 1，未出席留白）嗎？`);}
+function exportCSV(){if(!checkExport())return;download('本次出席紀錄.csv','\ufeff'+exportRows().map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('已匯出 CSV');}
+function exportExcel(){if(!checkExport())return;if(!window.XLSX){toast('Excel 元件無法載入，請連網或改用 CSV');return;}try{const data=exportRows(),wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(data);ws['!cols']=[{wch:19},{wch:18},{wch:12}];for(let row=1;row<data.length;row++){const addr=XLSX.utils.encode_cell({r:row,c:0});ws[addr].t='s';ws[addr].v=String(data[row][0]);}XLSX.utils.book_append_sheet(wb,ws,'本次出席');const pending=items.filter(i=>i.status==='pending');if(pending.length){const extra=[['照片','標記位置','疑似學號','原因'],...pending.map(i=>[i.photoIndex+1,labelPosition(i),i.readID,i.reason])],ps=XLSX.utils.aoa_to_sheet(extra);ps['!cols']=[{wch:10},{wch:22},{wch:19},{wch:48}];XLSX.utils.book_append_sheet(wb,ps,'待確認學號');}XLSX.writeFile(wb,'本次出席紀錄.xlsx',{compression:true});toast('已匯出 Excel');}catch(e){toast('Excel 匯出失敗：'+e.message);}}
+function newSession(){if(!confirm('清空本次出席 1／0 及所有照片嗎？請先匯出 Excel；固定名單會保留。'))return;presence.clear();manualEdits={};save();for(const p of photos)URL.revokeObjectURL(p.url);photos=[];items=[];failedJobs=[];lastRawCandidates=[];selectedItem=null;selectedPhoto=0;$('photoInput').value='';$('photoNames').textContent='尚未上傳照片';$('progressWrap').hidden=true;refresh();toast('已開始新一次點名，固定名單保留');}
+function onClick(id,action){$(id).addEventListener('click',action);}
+onClick('chooseRoster',()=>$('rosterInput').click());
+$('rosterInput').addEventListener('change',e=>importRosterFile(e.target.files[0]));
+$('rosterDrop').addEventListener('dragover',e=>{e.preventDefault();e.currentTarget.classList.add('hover');});
+$('rosterDrop').addEventListener('dragleave',e=>e.currentTarget.classList.remove('hover'));
+$('rosterDrop').addEventListener('drop',e=>{e.preventDefault();e.currentTarget.classList.remove('hover');importRosterFile(e.dataTransfer.files[0]);});
+onClick('downloadTemplate',()=>download('固定名單範本.csv','\ufeff學號,姓名\r\nC114118202,王同學\r\n114118203,李同學\r\n','text/csv;charset=utf-8'));
+onClick('togglePaste',()=>$('pastePanel').hidden=!$('pastePanel').hidden);
+onClick('pasteImport',()=>{const text=$('pasteInput').value.trim(),sep=text.includes('\t')?'\t':text.includes(',')?',':' ';importRoster(recordsToRoster(parseDelimited(text,sep)));});
+onClick('backupRoster',()=>download('固定學生名單.json',JSON.stringify({roster},null,2),'application/json;charset=utf-8'));
+onClick('addStudent',addStudent);
+$('rosterSearch').addEventListener('input',renderRoster);
+$('rosterBody').addEventListener('change',e=>{const el=e.target;if(el.dataset.rosterId!==undefined)renameStudent(Number(el.dataset.rosterId),el.value,'id');else if(el.dataset.rosterName!==undefined)renameStudent(Number(el.dataset.rosterName),el.value,'name');});
+$('rosterBody').addEventListener('click',e=>{const target=e.target.closest('[data-roster-del]');if(target)deleteStudent(Number(target.dataset.rosterDel));});
+onClick('choosePhotos',()=>$('photoInput').click());
+$('photoInput').addEventListener('change',e=>choosePhotos(e.target.files));
+$('photoDrop').addEventListener('dragover',e=>{e.preventDefault();e.currentTarget.classList.add('hover');});
+$('photoDrop').addEventListener('dragleave',e=>e.currentTarget.classList.remove('hover'));
+$('photoDrop').addEventListener('drop',e=>{e.preventDefault();e.currentTarget.classList.remove('hover');choosePhotos(e.dataTransfer.files);});
+onClick('runOCR',recognize);onClick('cancelOCR',()=>{if(scanController){$('progressText').textContent='正在取消辨識…';scanController.abort();}});onClick('clearPhotos',clearPhotos);onClick('clearArea',()=>{const p=photos[selectedPhoto];if(!p)return;delete p.scanArea;renderPhoto();toast('已重設為整張照片');});onClick('modeArea',()=>{mode='area';$('photoInfo').textContent='請拖曳選取白板學號所在的大範圍；不需限制欄位';renderPhoto();});$('ocrMode').addEventListener('change',()=>{$('cloudSettings').hidden=$('ocrMode').value!=='cloud';});
+$('photoTabs').addEventListener('click',e=>{const el=e.target.closest('[data-photo]');if(!el)return;selectedPhoto=Number(el.dataset.photo);selectedItem=null;renderPhoto();});
+onClick('modeView',()=>{mode='view';$('photoInfo').textContent='點擊照片標記可放大查看對應學號';renderPhoto();});
+onClick('modeAdd',()=>{mode='add';$('photoInfo').textContent='請直接在照片上拖曳，框住一個完整學號；位置不限';renderPhoto();});
+$('stage').addEventListener('pointerdown',onPointerDown);
+$('stage').addEventListener('pointermove',onPointerMove);
+$('stage').addEventListener('pointerup',onPointerUp);
+$('stage').addEventListener('pointercancel',()=>{dragStart=null;$('stage').querySelector('.drag')?.remove();});
+$('stage').addEventListener('click',e=>{const target=e.target.closest('[data-item]');if(target&&mode==='view')focusItem(target.dataset.item);});
+onClick('toggleShowAll',()=>{showAll=!showAll;renderReview();});onClick('retryPending',retryPending);onClick('retryFailures',retryFailedRegions);onClick('exportOCRReport',exportOCRReport);onClick('loadOCRReport',()=>$('diagnosticInput').click());$('diagnosticInput').addEventListener('change',e=>importDiagnosticFile(e.target.files[0]));onClick('scanSelectedArea',scanSelectedArea);
+$('reviewItems').addEventListener('click',e=>{const confirmButton=e.target.closest('[data-confirm]'),editButton=e.target.closest('[data-edit]'),ignoreButton=e.target.closest('[data-ignore]'),removeButton=e.target.closest('[data-remove]');if(confirmButton){const pick=$('reviewItems').querySelector(`[data-pick="${confirmButton.dataset.confirm}"]`);confirmItem(pick?.value,confirmButton.dataset.confirm);return;}if(editButton){editItem(editButton.dataset.edit);return;}if(ignoreButton){ignoreItem(ignoreButton.dataset.ignore);return;}if(removeButton){removeItem(removeButton.dataset.remove);return;}if(!e.target.closest('button,select')){const row=e.target.closest('[data-open]');if(row)focusItem(row.dataset.open);}});
+$('attendanceSearch').addEventListener('input',renderAttendance);
+$('attendanceBody').addEventListener('change',e=>{const el=e.target.closest('[data-attend]');if(el)setPresent(el.dataset.attend,el.checked);});
+onClick('resetAttendance',()=>{if(!confirm('確定把所有學生出席全部歸 0？'))return;presence.clear();for(const r of roster)manualEdits[r.id]=false;save();refresh();toast('已全部歸 0');});
+onClick('exportCSV',exportCSV);onClick('exportExcel',exportExcel);onClick('newSession',newSession);
+load();refresh();
+})();
+</script>
+</body>
+</html>
