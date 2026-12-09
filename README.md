@@ -1,6 +1,3 @@
-# SmartAttendance-OCR
-AI-powered handwritten student ID recognition and attendance management system using Gemini API, OCR, and JavaScript.
-[README.md](https://github.com/user-attachments/files/36071793/README.md)
 # SmartAttendance OCR
 
 **AI-Powered Handwritten Student ID Recognition & Attendance Management**  
